@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Din Skredder - Håndverk som tåler tidens tann</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0f0d;
+            color: #d4c5b0;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #0f1a15 0%, #1a2820 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(180, 140, 80, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+            color: #f5f0e8;
+            letter-spacing: -2px;
+        }
+
+        .hero-divider {
+            width: 100px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #b48c50, transparent);
+            margin: 2rem auto;
+        }
+
+        .hero-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-style: italic;
+            color: #d4af64;
+            margin-bottom: 2rem;
+        }
+
+        .hero-description {
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            font-size: 1.1rem;
+            color: #c4b5a0;
+            line-height: 1.8;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3rem;
+            background: linear-gradient(135deg, #8b5a2b 0%, #6b4423 100%);
+            color: #f5f0e8;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border: 1px solid #b48c50;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(180, 140, 80, 0.2);
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #9b6a3b 0%, #7b5433 100%);
+            box-shadow: 0 6px 20px rgba(180, 140, 80, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 6rem 0;
+            background-color: #0f1512;
+        }
+
+        section:nth-child(even) {
+            background-color: #121917;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #f5f0e8;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: #d4af64;
+            font-style: italic;
+            margin-bottom: 3rem;
+            font-size: 1.2rem;
+        }
+
+        /* Philosophy Section */
+        .philosophy-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #c4b5a0;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, #1a2820 0%, #0f1a15 100%);
+            padding: 2.5rem;
+            border: 1px solid rgba(180, 140, 80, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: rgba(180, 140, 80, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(180, 140, 80, 0.15);
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #d4af64;
+        }
+
+        .service-card p {
+            color: #c4b5a0;
+            line-height: 1.8;
+        }
+
+        /* Testimonial Section */
+        .testimonial {
+            background: linear-gradient(135deg, #1a2820 0%, #0f1a15 100%);
+            padding: 4rem;
+            max-width: 900px;
+            margin: 3rem auto;
+            border-left: 3px solid #b48c50;
+            position: relative;
+        }
+
+        .testimonial-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            color: #e5d5c0;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-size: 1.1rem;
+            color: #d4af64;
+            font-weight: 600;
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-card {
+            text-align: center;
+        }
+
+        .contact-card h3 {
+            font-size: 1.5rem;
+            color: #d4af64;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: #c4b5a0;
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .hours-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+
+        .hours-list li {
+            padding: 0.5rem 0;
+            color: #c4b5a0;
+            border-bottom: 1px solid rgba(180, 140, 80, 0.1);
+        }
+
+        .hours-list li:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0a0f0d;
+            padding: 3rem 0;
+            text-align: center;
+            border-top: 1px solid rgba(180, 140, 80, 0.2);
+        }
+
+        footer p {
+            color: #8a7a65;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial {
+                padding: 2rem;
+            }
+
+            .testimonial-quote {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Din Skredder</h1>
+            <div class="hero-divider"></div>
+            <p class="hero-subtitle">Håndverk som tåler tidens tann</p>
+            <p class="hero-description">
+                Der tradisjon møter presisjon. Hvert sting, hvert søm, hver reparasjon utføres 
+                med den samme omsorgen som skredderverkstedene i London og Milano har 
+                perfeksjonert gjennom generasjoner.
+            </p>
+            <a href="#kontakt" class="cta-button">Bestill Time</a>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Vår Filosofi</h2>
+            <p class="section-subtitle">Presisjon møter håndverk</p>
+            <div class="philosophy-content">
+                <p>
+                    Hos Din Skredder handler det om mer enn bare klær. Det handler om å bevare håndverk, 
+                    om å respektere kvalitet, og om å gi dine plagg det livet de fortjener. Vi tar oss tid 
+                    til å forstå hvert enkelt stykke, hver kunde, og hvert ønske.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Våre Tjenester</h2>
+            <p class="section-subtitle">Fra klassisk skredderarbeid til moderne tilpasninger</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Skreddersøm</h3>
+                    <p>
+                        Skreddersydde dresser, jakker og skjorter tilpasset dine eksakte mål. 
+                        Vi bruker kun de fineste stoffene og tradisjonelle teknikker.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <h3>Tilpasninger</h3>
+                    <p>
+                        Perfekt passform på eksisterende plagg. Fra enkle justeringer til 
+                        omfattende omarbeidinger.
+                    </p>
+                </div>
+                <div class="service-card">
+                    <h3>Reparasjoner</h3>
+                    <p>
+                        Gi dine favorittplagg nytt liv. Vi reparerer alt fra små rifter til 
+                        større skader med presisjon og omtanke.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonial Section -->
+    <section>
+        <div class="container">
+            <h2 class="section-title">Hva Kundene Sier</h2>
+            <div class="testimonial">
+                <p class="testimonial-quote">
+                    "En sann håndverker. Nøyaktigheten og omsorgen som legges i hver detalj 
+                    er sjelden å finne i dag. Mine dresser har aldri sittet bedre."
+                </p>
+                <p class="testimonial-author">— Marte Bentsen</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="kontakt">
+        <div class="container">
+            <h2 class="section-title">Kontakt Oss</h2>
+            <p class="section-subtitle">Besøk oss eller ta kontakt</p>
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <h3>Adresse</h3>
+                    <p>Trondheimsveien 11</p>
+                    <p>0560 Oslo</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Telefon</h3>
+                    <p>+47 48 66 67 41</p>
+                </div>
+                <div class="contact-card">
+                    <h3>Åpningstider</h3>
+                    <ul class="hours-list">
+                        <li>Mandag - Torsdag: 10:00 - 17:30</li>
+                        <li>Fredag: 10:00 - 17:00</li>
+                        <li>Lørdag: 10:00 - 16:00</li>
+                        <li>Søndag: Stengt</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Din Skredder. Håndverk som tåler tidens tann.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
